@@ -1,0 +1,19 @@
+:root{--bg:#050406;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+
+/* Estrellas del fondo */
+#sky{position:fixed;inset:0;width:100%;height:100%}
+
+/* Mensaje de arriba */
+#msg{position:relative;margin:0 0 .6rem;max-width:34rem;padding:0 1.2rem;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(14px,3.9vw,18px);line-height:1.6;color:#ffd6dd;animation:fade 2.5s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#msg{animation:none}}
+
+/* Ramo */
+#art{position:relative;cursor:pointer}
+
+/* Botón para volver: aparece con un fundido a los 11 segundos, cuando el ramo ya floreció */
+#back{position:relative;margin-top:.8rem;padding:.65rem 1.6rem;border-radius:999px;background:#ff8cc0;color:#2a0a1a;font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:clamp(15px,4vw,18px);text-decoration:none;box-shadow:0 0 16px rgba(255,140,192,.55);animation:fade 1.5s ease-out 11s both}
+#back:hover{background:#ffa6d0}
+#back:focus-visible{outline:3px solid #fff;outline-offset:3px}

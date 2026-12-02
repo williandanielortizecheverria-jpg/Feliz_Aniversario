@@ -1,0 +1,25 @@
+:root{--bg:#060507;--text:#f2d6da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Courier New",Courier,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+
+/* Estrellas del fondo */
+#sky{position:fixed;inset:0;width:100%;height:100%}
+
+/* Corazón: brilla y late */
+#heart{position:relative;filter:drop-shadow(0 0 6px rgba(255,59,92,.55));animation:beat 1.8s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.035)}30%{transform:scale(1)}45%{transform:scale(1.025)}}
+
+/* Texto de abajo con el idioma */
+#cap{position:relative;margin-top:1.2rem;font-weight:bold;font-size:clamp(12px,3.4vw,16px);text-align:center;padding:0 1rem;animation:swap .5s ease-out}
+
+/* Mensaje de arriba */
+#msg{position:relative;margin:0 0 .8rem;max-width:34rem;padding:0 1.2rem;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(13px,3.7vw,17px);line-height:1.5;color:#ffd6dd;animation:swap 2s ease-out}
+#msg .fin{display:block;margin-top:.6rem;font-style:normal;font-weight:bold;font-size:1.3em;color:#fff0f3}
+
+/* Botón: aparece con un fundido al segundo de abrir la página (cambia el "1s" del final si lo quieres más tarde) */
+#next{position:relative;margin-top:.9rem;padding:.65rem 1.6rem;border-radius:999px;background:#ff6b6b;color:#2a0a10;font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:clamp(15px,4vw,18px);text-decoration:none;box-shadow:0 0 16px rgba(255,59,92,.55);animation:swap 1s ease-out 1s both}
+#next:hover{background:#ff8a8a}
+#next:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@keyframes swap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#heart,#cap,#msg{animation:none}}
